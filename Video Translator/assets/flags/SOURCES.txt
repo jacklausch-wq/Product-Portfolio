@@ -1,0 +1,4 @@
+National flags rendered in the language picker and header.
+Source: Wikimedia Commons, "File:Flag_of_<Country>.svg" (public domain), fetched 2026-12-08.
+Official proportions are preserved; the app never stretches them.
+Spanish (Latin America) uses the flag of Mexico.

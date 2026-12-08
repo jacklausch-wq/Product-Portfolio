@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+setup.log
+tests/out*/
+tests/example_output/
+tests/*.mp4
+tests/*.aiff
+.DS_Store
+
+dist/
+!tests/sample_en.mp4

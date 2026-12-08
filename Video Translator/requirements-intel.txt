@@ -1,0 +1,11 @@
+# Intel Macs: PyTorch stopped shipping x86_64 macOS wheels after 2.2, so pin older versions.
+# Requires Python 3.10–3.12. Untested — Apple Silicon is the supported platform.
+PySide6>=6.7
+faster-whisper>=1.1
+ctranslate2>=4.4
+torch==2.2.2
+transformers>=4.45,<5
+sentencepiece>=0.2
+sacremoses
+huggingface_hub>=0.24,<1
+numpy<2

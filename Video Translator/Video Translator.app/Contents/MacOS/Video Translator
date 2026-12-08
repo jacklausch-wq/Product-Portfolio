@@ -1,0 +1,11 @@
+#!/bin/zsh
+# Launcher: runs the app from the project folder next to this bundle.
+DIR="$(cd "$(dirname "$0")/../../.." && pwd)"
+cd "$DIR"
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+if [ ! -x .venv/bin/python ]; then
+  osascript -e 'display dialog "First launch: Video Translator will install its Python dependencies now. This takes a few minutes; a Terminal window will show progress." buttons {"OK"} default button 1 with title "Video Translator"' >/dev/null
+  open -a Terminal "$DIR/setup.sh"
+  exit 0
+fi
+exec .venv/bin/python -m video_translator.app "$@"

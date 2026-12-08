@@ -1,0 +1,9 @@
+PySide6>=6.7
+faster-whisper>=1.1
+ctranslate2>=4.4
+torch>=2.3
+transformers>=4.45
+sentencepiece>=0.2
+sacremoses
+huggingface_hub>=0.24
+numpy
