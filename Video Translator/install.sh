@@ -28,7 +28,7 @@ echo "Installed to: $DEST"
 
 cd "$DEST"
 # Read prompts from the keyboard even if this script itself was piped in.
-if [ -r /dev/tty ]; then
+if { true < /dev/tty; } 2>/dev/null; then
   ./setup.sh "$@" < /dev/tty
 else
   ./setup.sh "$@"
