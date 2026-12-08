@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "packers-bills-analyst"
+version = "0.1.0"
+description = "Local, deterministic football historical decision-support tool"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "numpy==1.26.4",
+  "pandas==2.2.3",
+  "pyarrow==20.0.0",
+  "PyYAML==6.0.2",
+  "fastapi==0.115.12",
+  "uvicorn==0.34.2",
+  "scipy==1.15.3",
+  "scikit-learn==1.6.1",
+  "statsmodels==0.14.4",
+  "duckdb==1.2.2",
+  "nflreadpy==0.1.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.5", "ruff==0.11.10", "httpx==0.28.1"]
+
+[tool.setuptools.packages.find]
+include = ["gbtool*"]
+
+[tool.setuptools.package-data]
+gbtool = ["ui/static/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

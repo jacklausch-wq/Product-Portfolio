@@ -1,0 +1,60 @@
+season: 2026
+week: 1
+focus_team: GB
+matchup:
+  offense: GB
+  defense: BUF
+data:
+  raw_dir: data/raw
+  cache_dir: data/cache
+  log_dir: data/logs
+  seasons_back: 3
+ftn:
+  enabled: true
+weather:
+  fetch: false
+plays:
+  explosive_pass_yards: 20
+  explosive_run_yards: 10
+  garbage_time:
+    enabled: true
+    wp_low: 0.05
+    wp_high: 0.95
+recency:
+  half_life_games: 8
+  current_season_boost: 4.0
+  regime_change_multiplier: 0.15
+thresholds:
+  min_n_eff_team: 30
+  min_n_league: 250
+  late_q4_seconds: 300
+  end_of_half_seconds: 120
+  low_confidence_neff: 30
+matchup_engine:
+  a_off: 0.5
+  a_def: 0.5
+bootstrap:
+  draws: 500
+  interval: 0.8
+  seed: 7
+objective:
+  wpa_on_late_q4: true
+  wpa_switch_wp_low: 0.2
+  wpa_switch_wp_high: 0.8
+would:
+  k: 80
+  min_n_league: 100
+  min_n_team: 15
+value_gap_epa: 0.05
+value_gap_min_prob: 0.8
+value_gap_wpa: 0.02
+verdict:
+  aligned_probability: 0.8
+backtest:
+  holdout_weeks: 4
+staff_verification:
+  required: true
+  stamp_max_age_days: 7
+api:
+  host: 127.0.0.1
+  port: 8000

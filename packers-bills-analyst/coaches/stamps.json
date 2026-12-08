@@ -1,0 +1,34 @@
+[
+  {
+    "verified_by": "Codex official-source review",
+    "verified_at": "2026-12-08T12:00:00-05:00",
+    "source_url": "https://www.packers.com/team/front-office-roster/; https://www.packers.com/news/5-things-learned-from-matt-lafleur-at-the-2026-nfl-annual-meeting-march-30; https://www.packers.com/news/jonathan-gannon-building-new-system-for-packers-defense-2026",
+    "source_date": "2026-12-08",
+    "game_id": "2026_14_BUF_GB",
+    "team": "GB",
+    "roles": {
+      "HC": "Matt LaFleur",
+      "OC": "Adam Stenavich",
+      "DC": "Jonathan Gannon",
+      "STC": "Cam Achord",
+      "OFF_PC": "Matt LaFleur",
+      "DEF_PC": "Jonathan Gannon"
+    }
+  },
+  {
+    "verified_by": "Codex official-source review",
+    "verified_at": "2026-12-08T12:00:00-05:00",
+    "source_url": "https://www.buffalobills.com/team/coaches-roster/; https://www.buffalobills.com/news/what-we-learned-from-joe-brady-s-first-day-as-the-buffalo-bills-head-coach-josh-allen-interview; https://www.buffalobills.com/news/bills-coaching-notebook-joe-brady-on-offensive-execution-jim-leonhard-on-final-defensive-drive",
+    "source_date": "2026-12-08",
+    "game_id": "2026_14_BUF_GB",
+    "team": "BUF",
+    "roles": {
+      "HC": "Joe Brady",
+      "OC": "Pete Carmichael",
+      "DC": "Jim Leonhard",
+      "STC": "Jeff Rodgers",
+      "OFF_PC": "Joe Brady",
+      "DEF_PC": "Jim Leonhard"
+    }
+  }
+]

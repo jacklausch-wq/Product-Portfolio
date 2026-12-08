@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+data/raw/*
+data/cache/*
+data/logs/*
+!data/raw/.gitkeep
+!data/cache/.gitkeep
+!data/logs/.gitkeep
+work/walk_forward_logs/
+work/pycache/
