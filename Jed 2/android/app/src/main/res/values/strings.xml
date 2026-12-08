@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Jed 2</string>
+
+    <!-- Foreground service notification -->
+    <string name="scan_channel_name">Signal Scanning</string>
+    <string name="scan_channel_desc">Persistent notification while passive RF scanning is active.</string>
+    <string name="scan_notification_title">Jed 2 is sensing</string>
+    <string name="scan_notification_text">Sensing Wi-Fi, BLE and cellular signals.</string>
+
+    <!-- Drone proximity alert -->
+    <string name="alert_channel_name">Drone Proximity Alerts</string>
+    <string name="alert_channel_desc">High-priority alert when a Remote ID drone is detected nearby.</string>
+    <string name="alert_notification_title">A drone has been detected in your area</string>
+
+    <!-- Follower alert -->
+    <string name="follower_channel_name">Follower Alerts</string>
+    <string name="follower_channel_desc">High-priority alert when a Bluetooth device appears to be following you.</string>
+    <string name="follower_notification_title">Possible follower</string>
+
+    <!-- Hidden-camera finder alert -->
+    <string name="camera_channel_name">Hidden Camera Alerts</string>
+    <string name="camera_channel_desc">High-priority alert when a likely surveillance camera/DVR is found on your network.</string>
+</resources>

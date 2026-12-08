@@ -1,0 +1,182 @@
+openapi: 3.1.0
+info:
+  title: Heimdall Ingest & Query API
+  version: 1.0.0
+  description: >
+    Passive signal & drone tracking backend. The Android sensor uploads batches to /ingest
+    (Wi-Fi only). The desktop app and external LLMs read via /query. The LLM bridge endpoint
+    returns clean, self-describing JSON with no internal database IDs.
+servers:
+  - url: http://localhost:8000
+tags:
+  - name: ingest
+  - name: query
+  - name: sensors
+
+paths:
+  /api/v1/ingest:
+    post:
+      tags: [ingest]
+      summary: Upload a batch of captured signals from one sensor
+      security: [{ ingestToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/IngestBatch' }
+      responses:
+        '200':
+          description: Accepted; client may now delete the uploaded local rows
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accepted: { type: integer, description: signal_logs rows inserted }
+                  drone_detections: { type: integer }
+        '401': { description: Missing/invalid ingest token }
+        '422': { description: Validation error }
+
+  /api/v1/sensors:
+    get:
+      tags: [sensors]
+      summary: List registered sensors and their last-seen time
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Sensor' }
+
+  /api/v1/query/spatial-temporal:
+    get:
+      tags: [query]
+      summary: LLM-facing spatial-temporal query (read-only, self-describing JSON)
+      description: >
+        Returns records within a time window and bounding box. Key names are explicit so an
+        external LLM using function calling can interpret locations/timestamps with zero ambiguity.
+        Internal DB ids are stripped from the response.
+      parameters:
+        - name: start_time
+          in: query
+          required: true
+          schema: { type: string, format: date-time }
+          description: ISO 8601 inclusive lower bound
+        - name: end_time
+          in: query
+          required: true
+          schema: { type: string, format: date-time }
+          description: ISO 8601 inclusive upper bound
+        - name: bounding_box
+          in: query
+          required: false
+          schema: { type: string }
+          description: "min_lat,min_lng,max_lat,max_lng"
+        - name: filter_type
+          in: query
+          required: false
+          schema: { type: string, enum: [DRONE, WIFI, BLE, CELL] }
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, default: 500, maximum: 5000 }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SpatialTemporalResult' }
+
+components:
+  securitySchemes:
+    ingestToken:
+      type: apiKey
+      in: header
+      name: X-Ingest-Token
+
+  schemas:
+    Sensor:
+      type: object
+      properties:
+        sensor_id: { type: string }
+        device_model: { type: string, nullable: true }
+        label: { type: string, nullable: true }
+        last_seen: { type: string, format: date-time, nullable: true }
+
+    IngestBatch:
+      type: object
+      required: [sensor, signals]
+      properties:
+        sensor:
+          type: object
+          required: [sensor_id]
+          properties:
+            sensor_id: { type: string }
+            device_model: { type: string, nullable: true }
+            label: { type: string, nullable: true }
+        signals:
+          type: array
+          items: { $ref: '#/components/schemas/SignalIn' }
+
+    SignalIn:
+      type: object
+      required: [captured_at, phone_lat, phone_lng, signal_type]
+      properties:
+        captured_at: { type: string, format: date-time }
+        phone_lat: { type: number }
+        phone_lng: { type: number }
+        location_accuracy_m: { type: number, nullable: true }
+        signal_type: { type: string, enum: [WIFI, BLE, CELL, DRONE] }
+        hardware_mac: { type: string, nullable: true }
+        entity_name: { type: string, nullable: true }
+        rssi: { type: integer, nullable: true }
+        frequency_mhz: { type: integer, nullable: true }
+        raw_payload: { type: object, additionalProperties: true, nullable: true }
+        drone:
+          nullable: true
+          description: Present only when signal_type == DRONE
+          allOf: [{ $ref: '#/components/schemas/DroneIn' }]
+
+    DroneIn:
+      type: object
+      required: [drone_serial, drone_lat, drone_lng]
+      properties:
+        drone_serial: { type: string }
+        drone_lat: { type: number }
+        drone_lng: { type: number }
+        altitude_m: { type: number, nullable: true }
+        pilot_lat: { type: number, nullable: true }
+        pilot_lng: { type: number, nullable: true }
+        speed_mps: { type: number, nullable: true }
+        heading_deg: { type: number, nullable: true }
+        ua_type: { type: string, nullable: true }
+
+    SpatialTemporalResult:
+      type: object
+      properties:
+        summary:
+          type: object
+          properties:
+            total_records_found: { type: integer }
+            unique_drones_detected: { type: integer }
+            sensor_coverage_count: { type: integer }
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              timestamp: { type: string, format: date-time }
+              sensor_source: { type: string }
+              sensor_coordinates:
+                type: object
+                properties: { lat: { type: number }, lng: { type: number } }
+              signal_class: { type: string }
+              identifier: { type: string, nullable: true }
+              entity_name: { type: string, nullable: true }
+              signal_strength_rssi: { type: integer, nullable: true }
+              payload_details:
+                type: object
+                nullable: true
+                description: Present for DRONE rows

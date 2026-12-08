@@ -1,0 +1,45 @@
+# Own compose project so it never collides with another stack named after this folder.
+name: jed2
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: heimdall
+      # Loopback-only bind (below) limits exposure; override via .env for defense in depth.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-heimdall}
+      POSTGRES_DB: heimdall
+    restart: unless-stopped
+    ports:
+      # Loopback only: nothing outside this Mac needs Postgres — the API reaches it over
+      # the Docker network. Keeps default creds off the LAN.
+      - "127.0.0.1:${JED_DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Auto-run the canonical schema on first init.
+      - ../contract/schema.sql:/docker-entrypoint-initdb.d/00_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U heimdall -d heimdall"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://heimdall:${POSTGRES_PASSWORD:-heimdall}@db:5432/heimdall
+      # First-run admin account (seeded only when the users table is empty). Set real
+      # values in an untracked .env next to this file; change the password after login.
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?run ./setup.sh (or set ADMIN_PASSWORD in backend/.env)}
+    ports:
+      - "${JED_PORT:-8000}:8000"
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

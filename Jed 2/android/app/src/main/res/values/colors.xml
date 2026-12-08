@@ -1,0 +1,9 @@
+<resources>
+    <color name="heimdall_navy">#FF0B1B2B</color>
+    <color name="heimdall_blue">#FF2732C7</color>
+    <color name="heimdall_amber">#FFF5761C</color>
+    <color name="heimdall_red">#FFF01000</color>
+    <color name="heimdall_green">#FF26B549</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>

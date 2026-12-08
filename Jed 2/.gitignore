@@ -1,0 +1,13 @@
+node_modules/
+desktop/dist/
+desktop/dist-snapshot/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.kotlin/
+backend/.env
+backend/ADMIN-PASSWORD.txt
+__pycache__/
+*.pyc
+.DS_Store
