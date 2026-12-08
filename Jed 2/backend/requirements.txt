@@ -1,0 +1,9 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+asyncpg==0.30.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+# Optional native BLE sensor decoder (concrete models + live temp/hum/batt).
+# Ships as a source dist only, so the Docker image installs cmake+g++ to build
+# it (then purges them). decode.py degrades gracefully if the import fails.
+TheengsDecoder==2.3.0

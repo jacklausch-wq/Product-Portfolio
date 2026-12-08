@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base theme. Compose supplies the real Material3 colors at runtime;
+         this only needs to be a valid Material3 parent so the Activity inflates. -->
+    <style name="Theme.HeimdallSensor" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@color/heimdall_navy</item>
+        <item name="android:navigationBarColor">@color/heimdall_navy</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

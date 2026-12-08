@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path android:fillColor="#FFF01000"
+        android:pathData="M12,2C8.13,2 5,5.13 5,9c0,5.25 7,13 7,13s7,-7.75 7,-13c0,-3.87 -3.13,-7 -7,-7z" />
+    <!-- quadcopter glyph -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M7,7h2v1H7zM15,7h2v1h-2zM7,11h2v1H7zM15,11h2v1h-2zM11,8h2v3h-2z" />
+</vector>

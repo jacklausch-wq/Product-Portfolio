@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not back up the local signal buffer or settings to the cloud:
+     captured RF data is sensitive location intelligence. -->
+<full-backup-content>
+    <exclude domain="database" path="heimdall.db" />
+    <exclude domain="file" path="datastore/" />
+</full-backup-content>
