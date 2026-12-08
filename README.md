@@ -1,10 +1,62 @@
-# Product-Portfolio
+<div align="center">
 
-Portfolio of my products.
+# 🚀 Product Portfolio
 
-| Product | What it does |
-|---|---|
-| [Video Translator](Video%20Translator/) | Offline macOS app: drop in an English video, get it back subtitled in Ukrainian, Latvian, Estonian, Lithuanian, Japanese, German, Spanish (Latin America / Spain), French, Italian or Tagalog. Everything runs on your Mac. [One-step install →](Video%20Translator/README.md#install--one-step-downloads-everything-it-needs) |
-| [Jed 2](Jed%202/) | Passive drone Remote ID tracker: an Android app hears the drones around you (position, height, heading, pilot location) and uploads them to a macOS desktop console with a map, a searchable drone finder and sighting history. Drone IDs are hashed on the phone. [Install →](Jed%202/README.md#install-macos) |
+### Three shipped products. Zero cloud dependencies. Built to run on your hardware.
 
-| [Football Analyst Support Tool](packers-bills-analyst/) | Local interactive football decision-support app: team-specific play-call tendencies, current-season-only outcome estimates, defense matchup context, field and scoreboard controls, and a season-only full-game outlook. | [Run locally →](packers-bills-analyst/README.md) |
+![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Android-black?style=for-the-badge)
+![Privacy](https://img.shields.io/badge/runs-100%25%20local-brightgreen?style=for-the-badge)
+![License](https://img.shields.io/badge/cost-free%20%26%20non--commercial-blue?style=for-the-badge)
+
+</div>
+
+---
+
+## 🎬 [Video Translator](Video%20Translator/)
+
+> **Drop in an English video. Get it back subtitled in 11 language options. Nothing ever leaves your Mac.**
+
+Fully offline macOS app: no uploads, no API keys, no subscriptions.
+
+🌍 **Ukrainian · Latvian · Estonian · Lithuanian · Japanese · German · Spanish (Latin America / Spain) · French · Italian · Tagalog**
+
+**[⚡ One-step install →](Video%20Translator/README.md#install--one-step-downloads-everything-it-needs)**
+
+---
+
+## 🛰️ [Jed 2](Jed%202/)
+
+> **Your phone hears every drone around you. Your Mac turns it into a live picture.**
+
+A passive Remote ID tracker: an Android app picks up nearby drones and streams them to a macOS desktop console.
+
+- 📍 **Captures** position, altitude, heading and pilot location
+- 🗺️ **Live map** of everything overhead
+- 🔎 **Searchable drone finder** plus full sighting history
+- 🔒 **Privacy by design**: drone IDs are hashed on the phone before upload
+
+**[⚡ Install →](Jed%202/README.md#install-macos)**
+
+---
+
+## 🏈 [Football Analyst Support Tool](packers-bills-analyst/)
+
+> **Know what's likely, what's possible, and where the explosive plays hide.**
+
+A local, interactive decision-support app for football analysts.
+
+- 🎯 **Team-specific play-call tendencies**
+- 📊 **Current-season-only outcome estimates**, with no stale history muddying the read
+- 🛡️ **Defense matchup context**
+- 🕹️ **Field and scoreboard controls** to set up any situation
+- 🔮 **Season-only full-game outlook**
+
+**[⚡ Run locally →](packers-bills-analyst/README.md)**
+
+---
+
+<div align="center">
+
+*Free. Non-commercial. Built by a product manager who ships.*
+
+</div>
