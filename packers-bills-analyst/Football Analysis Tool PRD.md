@@ -1,5 +1,4 @@
-# Product Requirements Document (PRD)
-
+# Football Play Analysis Tool - PRD
 - **Document Owner:** Jack Lausch
 - **Last Updated:** 12/9/2026
 - **Status:** Draft
