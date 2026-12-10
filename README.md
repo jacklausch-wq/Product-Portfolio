@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🚀 Product Portfolio
+# Product Portfolio (Under Construction)
 
 ![Products](https://img.shields.io/badge/products-3-black?style=for-the-badge)
 ![Docs](https://img.shields.io/badge/each%20with-PRD%20%2B%20README-blue?style=for-the-badge)
@@ -25,7 +25,7 @@ A tool that helps a play caller understand which courses of action in their play
 
 A mobile app that allows security personnel in the field to identify when a drone is nearby and pull the data back for future analysis.
 
-**[📋 Product Requirements Doc](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Jed%202/Jed%20Drone%20Detector%20PRD)** · **[⚡ Install & README](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Jed%202/README.md#jed-2)**
+**[📋 Product Requirements Doc (under construction) ](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Jed%202/Jed%20Drone%20Detector%20PRD)** · **[⚡ Install & README](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Jed%202/README.md#jed-2)**
 
 ---
 
@@ -33,7 +33,7 @@ A mobile app that allows security personnel in the field to identify when a dron
 
 For customer success reps working international portfolios, allowing them to demo software without language skills.
 
-**[📋 Product Requirements Doc](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Video%20Translator/Video%20Translator%20PRD)** · **[⚡ Install & README](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Video%20Translator/README.md)**
+**[📋 Product Requirements Doc (under construction) ](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Video%20Translator/Video%20Translator%20PRD)** · **[⚡ Install & README](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Video%20Translator/README.md)**
 
 ---
 
