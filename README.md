@@ -29,7 +29,7 @@ A mobile app that allows security personnel in the field to identify when a dron
 
 | Desktop Side | Android Side |
 | :---: | :---: |
-| <img height="300" alt="Desktop Side" src="https://github.com/user-attachments/assets/b1afb7b8-2f0d-436b-825d-4017bf553297" /> | <img height="300" alt="Android Side" src="https://github.com/user-attachments/assets/575de03c-63e7-4152-bfb5-9830acbd8910" /> |
+| <img height="375" alt="Desktop Side" src="https://github.com/user-attachments/assets/b1afb7b8-2f0d-436b-825d-4017bf553297" /> | <img height="375" alt="Android Side" src="https://github.com/user-attachments/assets/575de03c-63e7-4152-bfb5-9830acbd8910" /> |
 
 ---
 
