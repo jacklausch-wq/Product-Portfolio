@@ -34,6 +34,7 @@ A mobile app that allows security personnel in the field to identify when a dron
 For customer success reps working international portfolios, allowing them to demo software without language skills.
 
 **[📋 Product Requirements Doc (under construction) ](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Video%20Translator/Video%20Translator%20PRD)** · **[⚡ Install & README](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Video%20Translator/README.md)**
+<img width="1439" height="813" alt="image" src="https://github.com/user-attachments/assets/945a8606-511a-43d6-9aac-b3c905f3d474" />
 
 ---
 
