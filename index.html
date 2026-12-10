@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Portfolio (Under Construction)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e110f; --panel:#161a17; --line:#2a302b;
+  --bone:#e8e4d8; --dim:#9aa196; --signal:#d9a441;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{font-family:'Archivo',system-ui,sans-serif;font-stretch:100%;color:var(--bone);background:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+
+/* progress rail */
+.rail{position:fixed;left:0;top:0;height:2px;width:100%;z-index:50;background:transparent}
+.rail i{display:block;height:100%;width:100%;background:var(--signal);transform-origin:left;transform:scaleX(var(--page,0))}
+.index{position:fixed;right:28px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px}
+.index a{width:10px;height:10px;border:1px solid var(--dim);border-radius:50%;transition:.3s var(--ease);display:block}
+.index a.on{background:var(--signal);border-color:var(--signal);transform:scale(1.4)}
+
+/* hero */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:12vh 6vw 8vh;position:relative;
+  background:
+   linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 96px,
+   linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/96px 100%;
+  background-color:var(--ink)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 20%,var(--ink) 75%);pointer-events:none}
+.hero>div{position:relative;z-index:1;max-width:1100px}
+.hero h1{font-stretch:125%;font-weight:800;font-size:clamp(2.4rem,7.4vw,6.6rem);line-height:.98;letter-spacing:-.025em}
+.badges{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+.badge{display:inline-flex;font-size:.82rem;font-weight:700;letter-spacing:.02em}
+.badge span{padding:8px 14px;background:#fff;color:#111}
+.badge span+span{background:var(--signal)}
+.badge.b2 span+span{background:#2f6fdb;color:#fff}
+.hero .intro{margin:44px auto 0;max-width:62ch;color:var(--dim);font-size:1.08rem}
+.hero .intro p+p{margin-top:1em}
+.cue{position:absolute;bottom:28px;left:50%;width:1px;height:48px;background:linear-gradient(var(--bone),transparent);z-index:1;animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:.2}50%{opacity:1}}
+
+/* the one orchestrated moment: hero load sequence */
+.load{opacity:0;transform:translateY(22px);animation:in 1s var(--ease) forwards}
+.load:nth-child(2){animation-delay:.25s}.load:nth-child(3){animation-delay:.5s}
+@keyframes in{to{opacity:1;transform:none}}
+
+/* pinned product tracks */
+.product{position:relative;height:260vh;border-top:1px solid var(--line)}
+.stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:5vw;align-items:center;padding:0 7vw;max-width:1500px;margin:0 auto}
+.info{opacity:calc(.15 + var(--p,0)*6);transform:translateY(calc((1 - min(1,var(--p,0)*6))*24px))}
+.info h2{font-stretch:118%;font-weight:800;font-size:clamp(1.9rem,3.6vw,3.3rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:26px}
+.info p{color:var(--dim);max-width:46ch;font-size:1.05rem}
+.links{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.links a{display:inline-block;text-decoration:none;font-weight:700;font-size:.92rem;padding:13px 20px;border:1px solid var(--bone);transition:background .25s,color .25s,border-color .25s}
+.links a:first-child{background:var(--bone);color:var(--ink)}
+.links a:hover{background:var(--signal);border-color:var(--signal);color:var(--ink)}
+.media{position:relative;border:1px solid var(--line);background:var(--panel);overflow:hidden;
+  clip-path:inset(calc((1 - min(1,var(--p,0)*2.4))*38%) calc((1 - min(1,var(--p,0)*2.4))*38%) calc((1 - min(1,var(--p,0)*2.4))*38%) calc((1 - min(1,var(--p,0)*2.4))*38%))}
+.media img{display:block;width:100%;height:auto;transform:scale(calc(1.12 - var(--p,0)*.12))}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.duo figure{background:var(--panel);display:flex;flex-direction:column}
+.duo figcaption{padding:12px 16px;font-size:.85rem;font-weight:700;border-top:1px solid var(--line);color:var(--bone)}
+.duo img{height:min(52vh,420px);width:100%;object-fit:contain;background:#0a0c0b}
+.video img{max-height:62vh;object-fit:cover}
+
+/* football field drawing */
+.field{width:100%;display:block}
+.field .route{fill:none;stroke:var(--signal);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0)*2.2);}
+.field .route.alt{stroke:var(--bone);opacity:.7}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:18vh 6vw;text-align:center;font-stretch:112%;font-weight:700;font-size:clamp(1.2rem,2.4vw,1.8rem);color:var(--dim)}
+
+@media (max-width:860px){
+  .index{display:none}
+  .stage{grid-template-columns:1fr;gap:22px;align-content:center;padding:0 5vw}
+  .info p{font-size:.98rem}
+  .info h2{margin-bottom:14px}
+  .links{margin-top:18px}
+  .links a{padding:11px 14px;font-size:.84rem}
+  .duo img{height:34vh}
+  .video img{max-height:30vh}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .load{animation:none;opacity:1;transform:none}
+  .cue{animation:none}
+  .product{--p:1!important}
+}
+</style>
+</head>
+<body>
+<div class="rail" aria-hidden="true"><i></i></div>
+<nav class="index" aria-label="Sections">
+  <a href="#top" aria-label="Top" class="on"></a>
+  <a href="#football" aria-label="Football Analyst Support Tool"></a>
+  <a href="#drone" aria-label="Mobile Drone Detector Android App"></a>
+  <a href="#video" aria-label="Video Translator"></a>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <h1 class="load">Product Portfolio (Under Construction)</h1>
+    <div class="badges load">
+      <div class="badge"><span>products</span><span>3</span></div>
+      <div class="badge b2"><span>each with</span><span>PRD + README</span></div>
+    </div>
+    <div class="intro load">
+      <p>Welcome to my portfolio. I've spent a few years developing both traditional and AI-enabled products, and I want to show you some examples of personal projects.</p>
+      <p>Below you'll see three products: a football play analysis tool, a drone detector for Android with an analytical desktop app, and a video translation tool that runs fully offline after a one-time install.</p>
+    </div>
+  </div>
+  <span class="cue" aria-hidden="true"></span>
+</header>
+
+<main>
+<section class="product" id="football">
+  <div class="stage">
+    <div class="info">
+      <h2>🏈 Football Analyst Support Tool</h2>
+      <p>A tool that helps a play caller understand which courses of action in their playbook are most effective against their current opponent. This tool leverages repeatable analysis that doesn't require AI.</p>
+      <div class="links">
+        <a href="https://github.com/jacklausch-wq/Product-Portfolio/blob/main/packers-bills-analyst/Football%20Analysis%20Tool%20PRD.md">📋 Product Requirements Doc</a>
+        <a href="https://github.com/jacklausch-wq/Product-Portfolio/blob/main/packers-bills-analyst/README.md">⚡ Run locally &amp; README</a>
+      </div>
+    </div>
+    <div class="media" aria-hidden="true">
+      <svg class="field" viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+        <rect width="700" height="440" fill="#121713"/>
+        <g stroke="#2a302b" stroke-width="2">
+          <path d="M70 0V440M140 0V440M210 0V440M280 0V440M350 0V440M420 0V440M490 0V440M560 0V440M630 0V440"/>
+        </g>
+        <g stroke="#3a423c" stroke-width="2"><path d="M40 150h12M40 290h12M648 150h12M648 290h12"/></g>
+        <g fill="#e8e4d8"><circle cx="150" cy="220" r="7"/><circle cx="150" cy="196" r="7"/><circle cx="150" cy="244" r="7"/><circle cx="150" cy="172" r="7"/><circle cx="150" cy="268" r="7"/><circle cx="110" cy="220" r="7"/></g>
+        <g fill="none" stroke="#d9a441" stroke-width="2"><circle cx="190" cy="196" r="7"/><circle cx="190" cy="244" r="7"/><circle cx="190" cy="220" r="7"/><circle cx="200" cy="150" r="7"/><circle cx="200" cy="292" r="7"/></g>
+        <path class="route" pathLength="1" d="M150 172 L330 172 L420 80 L600 80"/>
+        <path class="route alt" pathLength="1" d="M150 268 L300 268 L380 340 L600 340"/>
+        <path class="route alt" pathLength="1" d="M110 220 L260 220 L360 220 L600 190"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="product" id="drone">
+  <div class="stage">
+    <div class="info">
+      <h2>✈️ Mobile Drone Detector Android App</h2>
+      <p>A mobile app that allows security personnel in the field to identify when a drone is nearby and pull the data back for future analysis. Phones detect drones without needing a cell connection.</p>
+      <div class="links">
+        <a href="https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Jed%202/Jed%20Drone%20Detector%20PRD">📋 Product Requirements Doc (under construction)</a>
+        <a href="https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Jed%202/README.md#jed-2">⚡ Install &amp; README</a>
+      </div>
+    </div>
+    <div class="media duo">
+      <figure><img alt="Desktop Side" src="https://github.com/user-attachments/assets/b1afb7b8-2f0d-436b-825d-4017bf553297"><figcaption>Desktop Side</figcaption></figure>
+      <figure><img alt="Android Side" src="https://github.com/user-attachments/assets/575de03c-63e7-4152-bfb5-9830acbd8910"><figcaption>Android Side</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="product" id="video">
+  <div class="stage">
+    <div class="info">
+      <h2>🎬 Video Translator</h2>
+      <p>For customer success reps working international portfolios, allowing them to demo software without language skills. Using on device AI, it can rapidly translate a video into an audience's native language subtitles.</p>
+      <div class="links">
+        <a href="https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Video%20Translator/Video%20Translator%20PRD">📋 Product Requirements Doc (under construction)</a>
+        <a href="https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Video%20Translator/README.md">⚡ Install &amp; README</a>
+      </div>
+    </div>
+    <div class="media video">
+      <img alt="image" src="https://github.com/user-attachments/assets/945a8606-511a-43d6-9aac-b3c905f3d474">
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><em>Free and non-commercial.</em></footer>
+
+<script>
+(function(){
+  var products=[].slice.call(document.querySelectorAll('.product'));
+  var dots=[].slice.call(document.querySelectorAll('.index a'));
+  var rail=document.querySelector('.rail i');
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(v){return Math.max(0,Math.min(1,v))}
+  function tick(){
+    var vh=innerHeight, active=0;
+    products.forEach(function(el,i){
+      var r=el.getBoundingClientRect();
+      var p=still?1:clamp(-r.top/(r.height-vh)+ .12);
+      el.style.setProperty('--p',p.toFixed(4));
+      if(r.top<vh*.5) active=i+1;
+    });
+    dots.forEach(function(d,i){d.classList.toggle('on',i===active)});
+    var max=document.documentElement.scrollHeight-vh;
+    rail.parentNode.style.setProperty('--page',max>0?clamp(scrollY/max):0);
+    rail.style.setProperty('--page',max>0?clamp(scrollY/max):0);
+  }
+  var queued=false;
+  addEventListener('scroll',function(){if(!queued){queued=true;requestAnimationFrame(function(){queued=false;tick()})}},{passive:true});
+  addEventListener('resize',tick);
+  tick();
+})();
+</script>
+</body>
+</html>
