@@ -28,9 +28,11 @@ A mobile app that allows security personnel in the field to identify when a dron
 **[📋 Product Requirements Doc (under construction) ](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Jed%202/Jed%20Drone%20Detector%20PRD)** · **[⚡ Install & README](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Jed%202/README.md#jed-2)**
 
 Desktop Side: 
+
 <img width="720" height="415" alt="image" src="https://github.com/user-attachments/assets/b1afb7b8-2f0d-436b-825d-4017bf553297" />
 Android Side: 
-(Coming Soon)
+
+<img width="540" height="1200" alt="image" src="https://github.com/user-attachments/assets/575de03c-63e7-4152-bfb5-9830acbd8910" />
 
 ---
 
