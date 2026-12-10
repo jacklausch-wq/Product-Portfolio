@@ -17,7 +17,7 @@ Below you'll see three products: a football play analysis tool, a drone detector
 
 A tool that helps a play caller understand which courses of action in their playbook are most effective against their current opponent.
 
-**[📋 Product Requirements Doc](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/packers-bills-analyst/Packers%20Football%20Analysis%20PRD)** · **[⚡ Run locally & README](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/packers-bills-analyst/README.md)**
+**[📋 Product Requirements Doc](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/packers-bills-analyst/Football%20Analysis%20Tool%20PRD.md)** · **[⚡ Run locally & README](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/packers-bills-analyst/README.md)**
 
 ---
 
