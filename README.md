@@ -27,8 +27,10 @@ A mobile app that allows security personnel in the field to identify when a dron
 
 **[📋 Product Requirements Doc (under construction) ](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Jed%202/Jed%20Drone%20Detector%20PRD)** · **[⚡ Install & README](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Jed%202/README.md#jed-2)**
 
-Desktop Side: <img width="720" height="415" alt="image" src="https://github.com/user-attachments/assets/b1afb7b8-2f0d-436b-825d-4017bf553297" />
-Android Side: (Coming Soon)
+Desktop Side: 
+<img width="720" height="415" alt="image" src="https://github.com/user-attachments/assets/b1afb7b8-2f0d-436b-825d-4017bf553297" />
+Android Side: 
+(Coming Soon)
 
 ---
 
@@ -38,7 +40,7 @@ For customer success reps working international portfolios, allowing them to dem
 
 **[📋 Product Requirements Doc (under construction) ](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Video%20Translator/Video%20Translator%20PRD)** · **[⚡ Install & README](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Video%20Translator/README.md)**
 
-<img width="720" height="206" alt="image" src="https://github.com/user-attachments/assets/945a8606-511a-43d6-9aac-b3c905f3d474" />
+<img width="720" height="406" alt="image" src="https://github.com/user-attachments/assets/945a8606-511a-43d6-9aac-b3c905f3d474" />
 
 ---
 
