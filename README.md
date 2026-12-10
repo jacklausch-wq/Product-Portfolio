@@ -7,7 +7,7 @@
 
 </div>
 
-Welcome to my portfolio. I've spent a few years developing both traditional and AI-enabled products.
+Welcome to my portfolio. I've spent a few years developing both traditional and AI-enabled products, and I want to show you some examples of personal projects. 
 
 Below you'll see three products: a football play analysis tool, a drone detector for Android with an analytical desktop app, and a video translation tool that runs fully offline after a one-time install.
 
@@ -15,7 +15,7 @@ Below you'll see three products: a football play analysis tool, a drone detector
 
 ## 🏈 Football Analyst Support Tool
 
-A tool that helps a play caller understand which courses of action in their playbook are most effective against their current opponent.
+A tool that helps a play caller understand which courses of action in their playbook are most effective against their current opponent. This tool leverages repeatable analysis that doesn't require AI. 
 
 **[📋 Product Requirements Doc](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/packers-bills-analyst/Football%20Analysis%20Tool%20PRD.md)** · **[⚡ Run locally & README](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/packers-bills-analyst/README.md)**
 
@@ -23,7 +23,7 @@ A tool that helps a play caller understand which courses of action in their play
 
 ## ✈️ Mobile Drone Detector Android App
 
-A mobile app that allows security personnel in the field to identify when a drone is nearby and pull the data back for future analysis.
+A mobile app that allows security personnel in the field to identify when a drone is nearby and pull the data back for future analysis. Phones detect drones without needing a cell connection. 
 
 **[📋 Product Requirements Doc (under construction) ](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Jed%202/Jed%20Drone%20Detector%20PRD)** · **[⚡ Install & README](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Jed%202/README.md#jed-2)**
 
@@ -35,7 +35,7 @@ A mobile app that allows security personnel in the field to identify when a dron
 
 ## 🎬 Video Translator
 
-For customer success reps working international portfolios, allowing them to demo software without language skills.
+For customer success reps working international portfolios, allowing them to demo software without language skills. Using on device AI, it can rapidly translate a video into an audience's native language subtitles. 
 
 **[📋 Product Requirements Doc (under construction) ](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Video%20Translator/Video%20Translator%20PRD)** · **[⚡ Install & README](https://github.com/jacklausch-wq/Product-Portfolio/blob/main/Video%20Translator/README.md)**
 
